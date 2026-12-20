@@ -7,12 +7,15 @@ from app.config import settings  # Shared application configuration loaded from 
 def clients():
     if not settings.gemini_api_key or not settings.pinecone_api_key:  # Ensure required keys are configured
         raise ValueError("Gemini and Pinecone API keys must be set in the environment variables.")  # Fail fast on missing keys
-    return genai(api_key=settings.gemini_api_key), Pinecone(api_key=settings.pinecone_api_key)  # Return (genai client, Pinecone client) tuple
+    return genai.Client(api_key=settings.gemini_api_key), Pinecone(api_key=settings.pinecone_api_key)  # Return (genai client, Pinecone client) tuple
 
 def ensure_index():
     _, pc = clients()  # Unpack only the Pinecone client; ignore the Gemini client
     if not pc.has_index(settings.pinecone_index):  # Create the index only if it does not already exist
-        pc.create_index(name=settings.pinecone_index, dimension=1536, metrics='cosine', spec=ServerlessSpec(cloud='aws', region='us-east-1'))  # Provision serverless index on AWS us-east-1
+        pc.create_index(name=settings.pinecone_index,
+                        dimension=1536, 
+                        metric='cosine', 
+                        spec=ServerlessSpec(cloud='aws', region='us-east-1'))  # Provision serverless index on AWS us-east-1
         return pc.Index(settings.pinecone_index)  # Return handle to the newly created index
 
 

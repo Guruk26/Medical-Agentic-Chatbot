@@ -21,7 +21,7 @@ class Settings(BaseSettings):  # Application configuration schema loaded from en
     tavily_api_key: str = ''  # API key for Tavily web search tool
     pinecone_index: str = 'medical-agent-demo'  # Target Pinecone index name for vector storage/retrieval
     google_api_key_chat_model: str = 'gemini-3.5-flash'  # Default Gemini model used for text/chat generation
-    google_embed_model: str = 'text-embedding-004'  # Embedding model used to vectorize text chunks
+    google_embed_model: str = 'gemini-embedding-001'  # Embedding model used to vectorize text chunks
     google_vision_model: str = 'gemini-3.5-flash'  # Multimodal Gemini model used for image analysis
     api_token: str = ''  # Bearer/app token for authenticating API requests
     allowed_origins: str = 'http://localhost:8000,http://127.0.0.1:8000'  # Comma-separated CORS origins
